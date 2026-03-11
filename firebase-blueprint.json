@@ -1,0 +1,63 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "User Profile",
+      "description": "Stores user profile information and statistics",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "name": { "type": "string" },
+        "email": { "type": "string", "format": "email" },
+        "phone_number": { "type": "string" },
+        "profile_picture": { "type": "string" },
+        "created_at": { "type": "string", "format": "date-time" },
+        "xp": { "type": "integer" }
+      },
+      "required": ["uid", "email", "name"]
+    },
+    "Habit": {
+      "title": "Habit",
+      "description": "Stores individual habit definitions",
+      "type": "object",
+      "properties": {
+        "habit_id": { "type": "string" },
+        "user_id": { "type": "string" },
+        "habit_name": { "type": "string" },
+        "category": { "type": "string" },
+        "frequency": { "type": "string", "enum": ["daily", "weekly", "custom"] },
+        "goal": { "type": "integer" },
+        "streak": { "type": "integer" },
+        "best_streak": { "type": "integer" },
+        "created_at": { "type": "string", "format": "date-time" }
+      },
+      "required": ["habit_id", "user_id", "habit_name"]
+    },
+    "Completion": {
+      "title": "Completion",
+      "description": "Stores habit completion records",
+      "type": "object",
+      "properties": {
+        "completion_id": { "type": "string" },
+        "habit_id": { "type": "string" },
+        "user_id": { "type": "string" },
+        "date": { "type": "string", "format": "date" },
+        "value": { "type": "integer" }
+      },
+      "required": ["completion_id", "habit_id", "user_id", "date"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "UserProfile",
+      "description": "User profile document"
+    },
+    "/habits/{habitId}": {
+      "schema": "Habit",
+      "description": "Habit definition document"
+    },
+    "/completions/{completionId}": {
+      "schema": "Completion",
+      "description": "Habit completion record"
+    }
+  }
+}
