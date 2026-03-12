@@ -23,7 +23,7 @@ export const CalendarView: React.FC<CalendarViewProps> = ({ habit, habitCompleti
     <div className="mt-4">
       <div className="grid grid-cols-7 gap-1">
         {['S', 'M', 'T', 'W', 'T', 'F', 'S'].map(day => (
-          <div key={day} className="text-[10px] font-bold text-center text-zinc-400 py-1">
+          <div key={day} className="text-[10px] font-bold text-center text-[color:var(--text-secondary)] py-1">
             {day}
           </div>
         ))}
@@ -37,11 +37,11 @@ export const CalendarView: React.FC<CalendarViewProps> = ({ habit, habitCompleti
               key={dateStr}
               className={cn(
                 "aspect-square rounded-md flex items-center justify-center text-[10px] transition-all duration-200",
-                isCompleted ? "text-white" : "text-zinc-500",
+                isCompleted ? "text-white" : "text-[color:var(--text-secondary)]",
                 isCurrentDay && !isCompleted && "border border-zinc-300 dark:border-zinc-600"
               )}
               style={{
-                backgroundColor: isCompleted ? habit.color : 'transparent'
+                backgroundColor: isCompleted ? (habit as any).color || '#10b981' : 'transparent'
               }}
               title={dateStr}
             >

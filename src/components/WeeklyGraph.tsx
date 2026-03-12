@@ -64,9 +64,9 @@ export const WeeklyGraph: React.FC<WeeklyGraphProps> = ({ habits, completions })
             content={({ active, payload }) => {
               if (active && payload && payload.length) {
                 return (
-                  <div className="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 p-3 rounded-2xl shadow-xl">
-                    <p className="text-[10px] font-bold text-zinc-400 uppercase tracking-widest mb-1">{payload[0].payload.fullDate}</p>
-                    <p className="text-lg font-bold text-emerald-500">{payload[0].value}% <span className="text-xs font-medium text-zinc-500">Done</span></p>
+                  <div className="bg-[color:var(--bg-card)] border border-zinc-200 dark:border-zinc-800 p-3 rounded-2xl shadow-xl">
+                    <p className="text-[10px] font-bold text-[color:var(--text-secondary)] uppercase tracking-widest mb-1">{payload[0].payload.fullDate}</p>
+                    <p className="text-lg font-bold text-emerald-500">{payload[0].value}% <span className="text-xs font-medium text-[color:var(--text-secondary)]">Done</span></p>
                   </div>
                 );
               }

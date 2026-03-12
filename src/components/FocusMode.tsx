@@ -97,7 +97,7 @@ const FocusMode: React.FC<FocusModeProps> = ({ habit, profile, onClose, onComple
   };
 
   return (
-    <div className="fixed inset-0 z-[100] flex items-center justify-center p-6">
+    <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6">
       <motion.div 
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
@@ -109,61 +109,61 @@ const FocusMode: React.FC<FocusModeProps> = ({ habit, profile, onClose, onComple
         initial={{ opacity: 0, scale: 0.9, y: 20 }}
         animate={{ opacity: 1, scale: 1, y: 0 }}
         exit={{ opacity: 0, scale: 0.9, y: 20 }}
-        className="relative w-full max-w-xl bg-zinc-900 rounded-[48px] p-12 shadow-2xl border border-white/10 text-center space-y-12"
+        className="relative w-full max-w-xl bg-[color:var(--bg-card)] rounded-xl p-8 sm:p-12 shadow-md border border-zinc-200 dark:border-white/10 text-center space-y-8 sm:space-y-12"
       >
         <button 
           onClick={onClose}
-          className="absolute top-8 right-8 p-3 hover:bg-zinc-800 rounded-2xl transition-all text-zinc-500"
+          className="absolute top-6 sm:top-8 right-6 sm:right-8 p-2 sm:p-3 hover:bg-zinc-100 dark:hover:bg-zinc-800 rounded-xl sm:rounded-2xl transition-all text-[color:var(--text-secondary)]"
         >
           <X size={24} />
         </button>
 
-        <div className="space-y-4">
-          <div className="inline-flex items-center gap-2 px-4 py-2 bg-emerald-500/10 text-emerald-500 rounded-full text-xs font-bold uppercase tracking-widest">
-            <Zap size={14} />
+        <div className="space-y-3 sm:space-y-4">
+          <div className="inline-flex items-center gap-2 px-3 sm:px-4 py-1.5 sm:py-2 bg-emerald-500/10 text-emerald-500 rounded-full text-[10px] sm:text-xs font-bold uppercase tracking-widest">
+            <Zap size={12} className="sm:w-3.5 sm:h-3.5" />
             Focus Mode Active
           </div>
-          <h2 className="text-4xl font-bold font-display tracking-tight">{habit.habit_name}</h2>
-          <p className="text-zinc-500 font-medium">Stay focused for 25 minutes to complete this habit.</p>
+          <h2 className="text-2xl sm:text-4xl font-semibold font-display tracking-tight text-[color:var(--text-primary)]">{habit.habit_name}</h2>
+          <p className="text-[color:var(--text-secondary)] font-medium text-sm sm:text-base">Stay focused for 25 minutes to complete this habit.</p>
         </div>
 
-        <div className="relative py-12">
-          <div className="text-[120px] font-bold font-display tracking-tighter leading-none tabular-nums text-white">
+        <div className="relative py-8 sm:py-12">
+          <div className="text-7xl sm:text-[120px] font-bold font-display tracking-tighter leading-none tabular-nums text-[color:var(--text-primary)]">
             {formatTime(timeLeft)}
           </div>
           <div className="absolute inset-0 flex items-center justify-center -z-10">
             <div className={cn(
-              "w-64 h-64 rounded-full blur-[100px] transition-all duration-1000",
+              "w-48 h-48 sm:w-64 sm:h-64 rounded-full blur-[60px] sm:blur-[100px] transition-all duration-1000",
               isActive ? "bg-emerald-500/20" : "bg-zinc-500/10"
             )} />
           </div>
         </div>
 
-        <div className="flex items-center justify-center gap-6">
+        <div className="flex items-center justify-center gap-4 sm:gap-6">
           <button 
             onClick={resetTimer}
-            className="p-6 bg-zinc-800 text-zinc-400 rounded-3xl hover:bg-zinc-700 transition-all"
+            className="p-4 sm:p-6 bg-zinc-100 dark:bg-zinc-800 text-[color:var(--text-secondary)] rounded-2xl sm:rounded-3xl hover:bg-zinc-200 dark:hover:bg-zinc-700 transition-all"
           >
-            <RotateCcw size={28} />
+            <RotateCcw size={24} className="sm:w-7 sm:h-7" />
           </button>
           
           <button 
             onClick={toggleTimer}
             className={cn(
-              "w-24 h-24 rounded-[32px] flex items-center justify-center transition-all shadow-2xl active:scale-95",
+              "w-20 h-20 sm:w-24 sm:h-24 rounded-[28px] sm:rounded-[32px] flex items-center justify-center transition-all shadow-2xl active:scale-95",
               isActive 
-                ? "bg-zinc-800 text-white hover:bg-zinc-700" 
+                ? "bg-zinc-100 dark:bg-zinc-800 text-[color:var(--text-primary)] hover:bg-zinc-200 dark:hover:bg-zinc-700" 
                 : "bg-emerald-500 text-white hover:bg-emerald-600 shadow-emerald-500/20"
             )}
           >
-            {isActive ? <Pause size={40} fill="currentColor" /> : <Play size={40} fill="currentColor" className="ml-1" />}
+            {isActive ? <Pause size={32} className="sm:w-10 sm:h-10" fill="currentColor" /> : <Play size={32} className="sm:w-10 sm:h-10 ml-1" fill="currentColor" />}
           </button>
 
           <button 
             onClick={onClose}
-            className="p-6 bg-zinc-800 text-zinc-400 rounded-3xl hover:bg-zinc-700 transition-all"
+            className="p-4 sm:p-6 bg-zinc-100 dark:bg-zinc-800 text-[color:var(--text-secondary)] rounded-2xl sm:rounded-3xl hover:bg-zinc-200 dark:hover:bg-zinc-700 transition-all"
           >
-            <CheckCircle2 size={28} />
+            <CheckCircle2 size={24} className="sm:w-7 sm:h-7" />
           </button>
         </div>
 
@@ -172,19 +172,19 @@ const FocusMode: React.FC<FocusModeProps> = ({ habit, profile, onClose, onComple
             <motion.div 
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              className="absolute inset-0 bg-zinc-900 rounded-[48px] flex flex-center items-center justify-center p-12 z-10"
+              className="absolute inset-0 bg-[color:var(--bg-card)] rounded-xl flex flex-center items-center justify-center p-8 sm:p-12 z-10"
             >
-              <div className="space-y-8 text-center">
-                <div className="w-24 h-24 bg-emerald-500 text-white rounded-[32px] flex items-center justify-center mx-auto shadow-2xl shadow-emerald-500/20">
-                  <CheckCircle2 size={48} />
+              <div className="space-y-6 sm:space-y-8 text-center">
+                <div className="w-20 h-20 sm:w-24 sm:h-24 bg-emerald-500 text-white rounded-[28px] sm:rounded-[32px] flex items-center justify-center mx-auto shadow-2xl shadow-emerald-500/20">
+                  <CheckCircle2 size={40} className="sm:w-12 sm:h-12" />
                 </div>
-                <div className="space-y-3">
-                  <h3 className="text-3xl font-bold font-display">Session Complete!</h3>
-                  <p className="text-zinc-400 font-medium">Great work! You completed a focus session and earned 10 XP.</p>
+                <div className="space-y-2 sm:space-y-3">
+                  <h3 className="text-2xl sm:text-3xl font-semibold font-display text-[color:var(--text-primary)]">Session Complete!</h3>
+                  <p className="text-[color:var(--text-secondary)] font-medium text-sm sm:text-base">Great work! You completed a focus session and earned 10 XP.</p>
                 </div>
                 <button 
                   onClick={onClose}
-                  className="w-full bg-emerald-500 text-white py-5 rounded-3xl font-bold text-lg hover:bg-emerald-600 transition-all"
+                  className="w-full btn-primary py-4 sm:py-5 rounded-2xl sm:rounded-3xl text-base sm:text-lg"
                 >
                   Back to Dashboard
                 </button>

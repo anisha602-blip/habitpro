@@ -33,13 +33,13 @@ const Motivation: React.FC = () => {
     <motion.div 
       initial={{ opacity: 0, y: -10 }}
       animate={{ opacity: 1, y: 0 }}
-      className="premium-card p-8 rounded-[40px] bg-zinc-900/40 border border-white/5 relative overflow-hidden group"
+      className="bg-[color:var(--bg-card)] shadow-md rounded-xl p-6 sm:p-8 relative overflow-hidden group"
     >
-      <div className="absolute top-0 right-0 p-4 opacity-5 group-hover:opacity-10 transition-opacity">
-        <Quote size={80} />
+      <div className="absolute top-0 right-0 p-4 opacity-5 group-hover:opacity-10 transition-opacity text-[color:var(--text-primary)]">
+        <Quote size={60} className="sm:w-20 sm:h-20" />
       </div>
-      <div className="relative z-10 flex flex-col items-center text-center space-y-3">
-        <div className="w-10 h-10 bg-emerald-500/10 rounded-xl flex items-center justify-center text-emerald-500">
+      <div className="relative z-10 flex flex-col items-center text-center space-y-3 sm:space-y-4">
+        <div className="w-10 h-10 bg-emerald-500/10 rounded-xl flex items-center justify-center text-emerald-600">
           <Quote size={20} />
         </div>
         <AnimatePresence mode="wait">
@@ -48,12 +48,12 @@ const Motivation: React.FC = () => {
             initial={{ opacity: 0, scale: 0.98 }}
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0, scale: 1.02 }}
-            className="text-xl font-bold font-display italic leading-relaxed text-zinc-200"
+            className="text-lg md:text-xl font-medium leading-relaxed italic text-[color:var(--text-primary)]"
           >
             "{quote}"
           </motion.p>
         </AnimatePresence>
-        <p className="text-[10px] font-bold text-emerald-500 uppercase tracking-[0.2em]">Daily Inspiration</p>
+        <p className="text-emerald-600 font-semibold text-sm uppercase tracking-[0.2em]">Daily Inspiration</p>
       </div>
     </motion.div>
   );

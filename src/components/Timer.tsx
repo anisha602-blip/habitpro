@@ -42,14 +42,14 @@ export const Timer: React.FC<TimerProps> = ({ onComplete, targetSeconds = 0 }) =
   const progress = targetSeconds > 0 ? Math.min((seconds / targetSeconds) * 100, 100) : 0;
 
   return (
-    <div className="flex flex-col items-center gap-6 p-8 rounded-[40px] bg-zinc-50 dark:bg-zinc-900/30 border border-zinc-100 dark:border-zinc-800/50 shadow-inner">
-      <div className="text-5xl font-mono font-bold tracking-tighter tabular-nums text-zinc-800 dark:text-zinc-100 font-mono">
+    <div className="flex flex-col items-center gap-6 p-8 rounded-xl bg-[color:var(--bg-primary)] border border-zinc-100 dark:border-zinc-800/50 shadow-inner">
+      <div className="text-5xl font-mono font-bold tracking-tighter tabular-nums text-[color:var(--text-primary)] font-mono">
         {formatTime(seconds)}
       </div>
       
       {targetSeconds > 0 && (
         <div className="w-full space-y-2">
-          <div className="flex justify-between text-[10px] font-bold text-zinc-400 uppercase tracking-widest px-1">
+          <div className="flex justify-between text-[10px] font-bold text-[color:var(--text-secondary)] uppercase tracking-widest px-1">
             <span>Progress</span>
             <span>{Math.round(progress)}%</span>
           </div>
@@ -77,7 +77,7 @@ export const Timer: React.FC<TimerProps> = ({ onComplete, targetSeconds = 0 }) =
         </button>
         <button
           onClick={reset}
-          className="w-16 h-16 rounded-[24px] bg-zinc-200 dark:bg-zinc-800 text-zinc-500 hover:bg-zinc-300 dark:hover:bg-zinc-700 transition-all flex items-center justify-center"
+          className="w-16 h-16 rounded-[24px] bg-zinc-200 dark:bg-zinc-800 text-[color:var(--text-secondary)] hover:bg-zinc-300 dark:hover:bg-zinc-700 transition-all flex items-center justify-center"
         >
           <RotateCcw size={24} />
         </button>

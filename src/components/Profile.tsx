@@ -41,82 +41,82 @@ const Profile: React.FC<ProfileProps> = ({ profile, habits, completions }) => {
   ];
 
   return (
-    <div className="space-y-10 animate-in fade-in slide-in-from-bottom-4 duration-700">
+    <div className="space-y-6 sm:space-y-10 animate-in fade-in slide-in-from-bottom-4 duration-700">
       {/* Profile Header */}
-      <section className="premium-card p-12 rounded-[48px] bg-zinc-900/50 border border-white/5 relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-64 h-64 bg-emerald-500/5 rounded-full -translate-y-1/2 translate-x-1/2 blur-3xl" />
+      <section className="premium-card p-6 sm:p-12 rounded-[32px] sm:rounded-[48px] relative overflow-hidden">
+        <div className="absolute top-0 right-0 w-48 h-48 sm:w-64 sm:h-64 bg-emerald-500/5 rounded-full -translate-y-1/2 translate-x-1/2 blur-3xl" />
         
-        <div className="flex flex-col md:flex-row items-center gap-10 relative z-10">
+        <div className="flex flex-col md:flex-row items-center gap-6 sm:gap-10 relative z-10">
           <div className="relative group">
-            <div className="w-40 h-40 rounded-[48px] bg-zinc-800 border-4 border-white/10 overflow-hidden shadow-2xl group-hover:scale-105 transition-transform duration-500">
+            <div className="w-32 h-32 sm:w-40 sm:h-40 rounded-[32px] sm:rounded-[48px] bg-zinc-100 dark:bg-zinc-800 border-4 border-white/10 dark:border-white/5 overflow-hidden shadow-2xl group-hover:scale-105 transition-transform duration-500">
               {profile.profile_picture ? (
-                <img src={profile.profile_picture} alt={profile.name} className="w-full h-full object-cover" />
+                <img src={profile.profile_picture} alt={profile.name} className="w-full h-full object-cover" referrerPolicy="no-referrer" />
               ) : (
-                <div className="w-full h-full flex items-center justify-center text-zinc-500">
-                  <UserIcon size={64} />
+                <div className="w-full h-full flex items-center justify-center text-zinc-400 dark:text-zinc-500">
+                  <UserIcon size={48} className="sm:w-16 sm:h-16" />
                 </div>
               )}
             </div>
-            <button className="absolute -bottom-2 -right-2 w-12 h-12 bg-emerald-500 text-white rounded-2xl flex items-center justify-center shadow-xl hover:scale-110 transition-transform border-4 border-zinc-900">
-              <Camera size={20} />
+            <button className="absolute -bottom-1 -right-1 sm:-bottom-2 sm:-right-2 w-10 h-10 sm:w-12 sm:h-12 bg-emerald-500 text-white rounded-xl sm:rounded-2xl flex items-center justify-center shadow-xl hover:scale-110 transition-transform border-4 border-white dark:border-zinc-900">
+              <Camera size={18} className="sm:w-5 sm:h-5" />
             </button>
           </div>
 
-          <div className="flex-1 text-center md:text-left space-y-4">
-            <div className="flex flex-col md:flex-row md:items-center gap-4">
+          <div className="flex-1 text-center md:text-left space-y-3 sm:space-y-4">
+            <div className="flex flex-col md:flex-row md:items-center gap-3 sm:gap-4">
               {isEditing ? (
                 <input 
                   type="text" 
                   value={name} 
                   onChange={e => setName(e.target.value)}
-                  className="bg-zinc-800 border-2 border-emerald-500/50 rounded-2xl px-6 py-3 font-bold text-3xl focus:ring-0 transition-all font-display"
+                  className="bg-zinc-100 dark:bg-zinc-800 border-2 border-emerald-500/50 rounded-xl sm:rounded-2xl px-4 sm:px-6 py-2 sm:py-3 font-bold text-2xl sm:text-3xl focus:ring-0 transition-all font-display text-zinc-900 dark:text-white w-full max-w-sm"
                 />
               ) : (
-                <h1 className="text-4xl font-bold tracking-tight font-display">{profile.name}</h1>
+                <h1 className="text-3xl sm:text-4xl font-bold tracking-tight font-display text-zinc-900 dark:text-white">{profile.name}</h1>
               )}
               <div className="flex items-center justify-center md:justify-start gap-2">
-                <span className="px-4 py-1.5 rounded-full text-[10px] font-bold uppercase tracking-widest bg-emerald-500/10 text-emerald-500 border border-emerald-500/20">
+                <span className="px-3 sm:px-4 py-1 sm:py-1.5 rounded-full text-[9px] sm:text-[10px] font-bold uppercase tracking-widest bg-emerald-500/10 text-emerald-500 border border-emerald-500/20">
                   Zen Member
                 </span>
               </div>
             </div>
             
-            <div className="flex flex-wrap justify-center md:justify-start gap-6 text-zinc-500 font-medium">
+            <div className="flex flex-wrap justify-center md:justify-start gap-4 sm:gap-6 text-zinc-500 dark:text-zinc-400 font-medium text-sm sm:text-base">
               <div className="flex items-center gap-2">
-                <Mail size={18} className="text-emerald-500" />
+                <Mail size={16} className="text-emerald-500 sm:w-[18px] sm:h-[18px]" />
                 <span>{profile.email}</span>
               </div>
               <div className="flex items-center gap-2">
-                <Calendar size={18} className="text-emerald-500" />
+                <Calendar size={16} className="text-emerald-500 sm:w-[18px] sm:h-[18px]" />
                 <span>Joined {format(new Date(profile.created_at), 'MMM yyyy')}</span>
               </div>
             </div>
 
-            <div className="pt-4 flex justify-center md:justify-start gap-4">
+            <div className="pt-2 sm:pt-4 flex justify-center md:justify-start gap-3 sm:gap-4">
               {isEditing ? (
                 <>
                   <button 
                     onClick={handleUpdate}
                     disabled={loading}
-                    className="bg-emerald-500 text-white px-8 py-3 rounded-2xl font-bold text-sm shadow-xl shadow-emerald-500/20 hover:bg-emerald-600 transition-all flex items-center gap-2"
+                    className="btn-primary px-6 sm:px-8 py-2.5 sm:py-3 rounded-xl sm:rounded-2xl text-xs sm:text-sm flex items-center gap-2"
                   >
-                    <Check size={18} />
+                    <Check size={16} className="sm:w-[18px] sm:h-[18px]" />
                     <span>{loading ? 'Saving...' : 'Save Changes'}</span>
                   </button>
                   <button 
                     onClick={() => setIsEditing(false)}
-                    className="bg-zinc-800 text-zinc-400 px-8 py-3 rounded-2xl font-bold text-sm hover:bg-zinc-700 transition-all flex items-center gap-2"
+                    className="bg-zinc-100 dark:bg-zinc-800 text-zinc-500 dark:text-zinc-400 px-6 sm:px-8 py-2.5 sm:py-3 rounded-xl sm:rounded-2xl font-bold text-xs sm:text-sm hover:bg-zinc-200 dark:hover:bg-zinc-700 transition-all flex items-center gap-2"
                   >
-                    <X size={18} />
+                    <X size={16} className="sm:w-[18px] sm:h-[18px]" />
                     <span>Cancel</span>
                   </button>
                 </>
               ) : (
                 <button 
                   onClick={() => setIsEditing(true)}
-                  className="bg-zinc-800 text-white px-8 py-3 rounded-2xl font-bold text-sm hover:bg-zinc-700 transition-all flex items-center gap-2 shadow-xl"
+                  className="bg-zinc-100 dark:bg-zinc-800 text-zinc-900 dark:text-white px-6 sm:px-8 py-2.5 sm:py-3 rounded-xl sm:rounded-2xl font-bold text-xs sm:text-sm hover:bg-zinc-200 dark:hover:bg-zinc-700 transition-all flex items-center gap-2 shadow-xl border border-zinc-200 dark:border-white/5"
                 >
-                  <Edit2 size={18} />
+                  <Edit2 size={16} className="sm:w-[18px] sm:h-[18px]" />
                   <span>Edit Profile</span>
                 </button>
               )}
@@ -126,54 +126,54 @@ const Profile: React.FC<ProfileProps> = ({ profile, habits, completions }) => {
       </section>
 
       {/* Stats Grid */}
-      <section className="grid grid-cols-2 lg:grid-cols-4 gap-6">
+      <section className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
         {stats.map((stat, idx) => (
-          <div key={idx} className="premium-card p-8 rounded-[40px] bg-zinc-900/30 border border-white/5 space-y-4 group hover:scale-[1.02] transition-all duration-500">
-            <div className={cn("w-14 h-14 rounded-2xl flex items-center justify-center shadow-inner transition-transform group-hover:rotate-12", stat.bg, stat.color)}>
-              <stat.icon size={28} />
+          <div key={idx} className="premium-card p-6 sm:p-8 rounded-[32px] sm:rounded-[40px] space-y-3 sm:space-y-4 group hover:scale-[1.02] transition-all duration-500">
+            <div className={cn("w-12 h-12 sm:w-14 sm:h-14 rounded-xl sm:rounded-2xl flex items-center justify-center shadow-inner transition-transform group-hover:rotate-12", stat.bg, stat.color)}>
+              <stat.icon size={24} className="sm:w-7 sm:h-7" />
             </div>
             <div>
-              <p className="text-[10px] font-bold text-zinc-500 uppercase tracking-[0.2em]">{stat.label}</p>
-              <p className="text-3xl font-bold font-display mt-1">{stat.value}</p>
+              <p className="text-[9px] sm:text-[10px] font-bold text-zinc-500 dark:text-zinc-400 uppercase tracking-[0.2em]">{stat.label}</p>
+              <p className="text-2xl sm:text-3xl font-bold font-display mt-1 text-zinc-900 dark:text-white">{stat.value}</p>
             </div>
           </div>
         ))}
       </section>
 
       {/* Account Details */}
-      <section className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-        <div className="premium-card p-10 rounded-[48px] bg-zinc-900/30 border border-white/5 space-y-8">
-          <h2 className="text-xs font-bold uppercase tracking-[0.2em] text-zinc-500">Contact Information</h2>
-          <div className="space-y-6">
-            <div className="flex items-center justify-between p-6 bg-zinc-800/50 rounded-3xl group hover:bg-zinc-800 transition-all">
+      <section className="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8">
+        <div className="premium-card p-8 sm:p-10 rounded-[32px] sm:rounded-[48px] space-y-6 sm:space-y-8">
+          <h2 className="text-[10px] sm:text-xs font-bold uppercase tracking-[0.2em] text-zinc-500 dark:text-zinc-400">Contact Information</h2>
+          <div className="space-y-4 sm:space-y-6">
+            <div className="flex items-center justify-between p-4 sm:p-6 bg-zinc-50 dark:bg-zinc-800/50 rounded-2xl sm:rounded-3xl group hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-all border border-zinc-100 dark:border-white/5">
               <div className="flex items-center gap-4">
-                <div className="w-12 h-12 bg-zinc-700 rounded-2xl flex items-center justify-center text-zinc-400">
-                  <Phone size={20} />
+                <div className="w-10 h-10 sm:w-12 sm:h-12 bg-zinc-100 dark:bg-zinc-700 rounded-xl sm:rounded-2xl flex items-center justify-center text-zinc-400 dark:text-zinc-500">
+                  <Phone size={18} className="sm:w-5 sm:h-5" />
                 </div>
                 <div>
-                  <p className="text-[10px] font-bold text-zinc-500 uppercase tracking-widest">Phone Number</p>
+                  <p className="text-[9px] sm:text-[10px] font-bold text-zinc-500 dark:text-zinc-400 uppercase tracking-widest">Phone Number</p>
                   {isEditing ? (
                     <input 
                       type="text" 
                       value={phone} 
                       onChange={e => setPhone(e.target.value)}
-                      className="bg-transparent border-none p-0 font-bold text-white focus:ring-0 mt-1"
+                      className="bg-transparent border-none p-0 font-bold text-zinc-900 dark:text-white focus:ring-0 mt-1 text-sm sm:text-base"
                       placeholder="Add phone number"
                     />
                   ) : (
-                    <p className="font-bold text-white mt-1">{profile.phone_number || 'Not provided'}</p>
+                    <p className="font-bold text-zinc-900 dark:text-white mt-1 text-sm sm:text-base">{profile.phone_number || 'Not provided'}</p>
                   )}
                 </div>
               </div>
             </div>
-            <div className="flex items-center justify-between p-6 bg-zinc-800/50 rounded-3xl group hover:bg-zinc-800 transition-all">
+            <div className="flex items-center justify-between p-4 sm:p-6 bg-zinc-50 dark:bg-zinc-800/50 rounded-2xl sm:rounded-3xl group hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-all border border-zinc-100 dark:border-white/5">
               <div className="flex items-center gap-4">
-                <div className="w-12 h-12 bg-zinc-700 rounded-2xl flex items-center justify-center text-zinc-400">
-                  <Mail size={20} />
+                <div className="w-10 h-10 sm:w-12 sm:h-12 bg-zinc-100 dark:bg-zinc-700 rounded-xl sm:rounded-2xl flex items-center justify-center text-zinc-400 dark:text-zinc-500">
+                  <Mail size={18} className="sm:w-5 sm:h-5" />
                 </div>
                 <div>
-                  <p className="text-[10px] font-bold text-zinc-500 uppercase tracking-widest">Email Address</p>
-                  <p className="font-bold text-white mt-1">{profile.email}</p>
+                  <p className="text-[9px] sm:text-[10px] font-bold text-zinc-500 dark:text-zinc-400 uppercase tracking-widest">Email Address</p>
+                  <p className="font-bold text-zinc-900 dark:text-white mt-1 text-sm sm:text-base">{profile.email}</p>
                 </div>
               </div>
             </div>

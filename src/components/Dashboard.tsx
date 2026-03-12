@@ -311,8 +311,8 @@ const Dashboard: React.FC<DashboardProps> = ({ habits, completions, profile, onI
                 <Bell size={28} />
               </div>
               <div>
-                <h3 className="text-xl font-bold font-display">Time for {activeReminder.habit_name}!</h3>
-                <p className="text-sm opacity-80">Don't break the streak. You can do this!</p>
+                <h3 className="text-xl font-bold font-display text-white">Time for {activeReminder.habit_name}!</h3>
+                <p className="text-sm text-white/90">Don't break the streak. You can do this!</p>
               </div>
             </div>
             <div className="flex items-center gap-3 w-full md:w-auto">
@@ -348,8 +348,8 @@ const Dashboard: React.FC<DashboardProps> = ({ habits, completions, profile, onI
               <Download size={24} />
             </div>
             <div>
-              <h3 className="text-lg font-bold font-display">Install HabitPro</h3>
-              <p className="text-xs text-zinc-500 mt-1">Add to your home screen for quick access.</p>
+              <h3 className="text-lg font-semibold font-display text-[color:var(--text-primary)]">Install HabitPro</h3>
+              <p className="text-xs text-[color:var(--text-secondary)] mt-1">Add to your home screen for quick access.</p>
             </div>
             <button 
               onClick={onInstall}
@@ -362,21 +362,22 @@ const Dashboard: React.FC<DashboardProps> = ({ habits, completions, profile, onI
       </div>
 
       {/* Hero Stats */}
-      <section className="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
         <motion.div 
           whileHover={{ scale: 1.02 }}
-          className="premium-card p-8 rounded-[40px] bg-gradient-to-br from-emerald-500 to-emerald-700 text-white shadow-2xl shadow-emerald-500/20 relative overflow-hidden group"
+          className="premium-card p-6 sm:p-8 rounded-[32px] sm:rounded-[40px] bg-gradient-to-br from-emerald-500 to-emerald-700 text-white shadow-2xl shadow-emerald-500/20 relative overflow-hidden group"
         >
-          <div className="absolute -right-4 -top-4 w-32 h-32 bg-white/10 rounded-full group-hover:scale-150 transition-transform duration-700" />
-          <div className="relative z-10 space-y-4">
-            <div className="w-14 h-14 bg-white/20 rounded-2xl flex items-center justify-center backdrop-blur-md">
-              <TrendingUp size={28} />
+          <div className="absolute -right-4 -top-4 w-24 h-24 sm:w-32 sm:h-32 bg-white/10 rounded-full group-hover:scale-150 transition-transform duration-700" />
+          <div className="relative z-10 space-y-3 sm:space-y-4">
+            <div className="w-12 h-12 sm:w-14 sm:h-14 bg-white/20 rounded-xl sm:rounded-2xl flex items-center justify-center backdrop-blur-md">
+              <TrendingUp size={24} className="sm:hidden" />
+              <TrendingUp size={28} className="hidden sm:block" />
             </div>
             <div>
-              <p className="text-xs font-bold uppercase tracking-[0.2em] opacity-80">Daily Momentum</p>
-              <p className="text-4xl font-bold font-display mt-1">{todayProgress()}%</p>
+              <p className="text-[10px] sm:text-xs font-bold uppercase tracking-[0.2em] text-white/90">Daily Momentum</p>
+              <p className="text-3xl sm:text-4xl font-bold font-display mt-1">{todayProgress()}%</p>
             </div>
-            <div className="h-2 w-full bg-white/20 rounded-full overflow-hidden">
+            <div className="h-1.5 sm:h-2 w-full bg-white/20 rounded-full overflow-hidden">
               <motion.div 
                 initial={{ width: 0 }}
                 animate={{ width: `${todayProgress()}%` }}
@@ -389,54 +390,56 @@ const Dashboard: React.FC<DashboardProps> = ({ habits, completions, profile, onI
 
         <motion.div 
           whileHover={{ scale: 1.02 }}
-          className="premium-card p-8 rounded-[40px] bg-zinc-900/50 border border-white/5 space-y-4 relative overflow-hidden group"
+          className="premium-card p-6 sm:p-8 rounded-xl bg-[color:var(--bg-card)] shadow-md space-y-3 sm:space-y-4 relative overflow-hidden group"
         >
-          <div className="absolute -right-4 -top-4 w-32 h-32 bg-orange-500/5 rounded-full group-hover:scale-150 transition-transform duration-700" />
-          <div className="w-14 h-14 bg-orange-100 dark:bg-orange-900/30 text-orange-600 dark:text-orange-400 rounded-2xl flex items-center justify-center shadow-inner">
-            <Flame size={28} />
+          <div className="absolute -right-4 -top-4 w-24 h-24 sm:w-32 sm:h-32 bg-orange-500/5 rounded-full group-hover:scale-150 transition-transform duration-700" />
+          <div className="w-12 h-12 sm:w-14 sm:h-14 bg-orange-100 dark:bg-orange-900/30 text-orange-600 dark:text-orange-400 rounded-xl sm:rounded-2xl flex items-center justify-center shadow-inner">
+            <Flame size={24} className="sm:hidden" />
+            <Flame size={28} className="hidden sm:block" />
           </div>
           <div>
-            <p className="text-xs font-bold text-zinc-500 uppercase tracking-[0.2em]">Total XP Points</p>
-            <p className="text-4xl font-bold font-display mt-1">{profile.xp}</p>
+            <p className="text-[10px] sm:text-xs font-bold text-[color:var(--text-secondary)] uppercase tracking-[0.2em]">Total XP Points</p>
+            <p className="text-3xl sm:text-4xl font-bold font-display mt-1 text-[color:var(--text-primary)]">{profile.xp}</p>
           </div>
         </motion.div>
 
         <motion.div 
           whileHover={{ scale: 1.02 }}
-          className="premium-card p-8 rounded-[40px] bg-zinc-900/50 border border-white/5 space-y-4 relative overflow-hidden group"
+          className="premium-card p-6 sm:p-8 rounded-xl bg-[color:var(--bg-card)] shadow-md space-y-3 sm:space-y-4 relative overflow-hidden group sm:col-span-2 lg:col-span-1"
         >
-          <div className="absolute -right-4 -top-4 w-32 h-32 bg-blue-500/5 rounded-full group-hover:scale-150 transition-transform duration-700" />
-          <div className="w-14 h-14 bg-blue-100 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 rounded-2xl flex items-center justify-center shadow-inner">
-            <CalendarIcon size={28} />
+          <div className="absolute -right-4 -top-4 w-24 h-24 sm:w-32 sm:h-32 bg-blue-500/5 rounded-full group-hover:scale-150 transition-transform duration-700" />
+          <div className="w-12 h-12 sm:w-14 sm:h-14 bg-blue-100 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 rounded-xl sm:rounded-2xl flex items-center justify-center shadow-inner">
+            <CalendarIcon size={24} className="sm:hidden" />
+            <CalendarIcon size={28} className="hidden sm:block" />
           </div>
           <div>
-            <p className="text-xs font-bold text-zinc-500 uppercase tracking-[0.2em]">Active Habits</p>
-            <p className="text-4xl font-bold font-display mt-1">{habits.length}</p>
+            <p className="text-[10px] sm:text-xs font-bold text-[color:var(--text-secondary)] uppercase tracking-[0.2em]">Active Habits</p>
+            <p className="text-3xl sm:text-4xl font-bold font-display mt-1 text-[color:var(--text-primary)]">{habits.length}</p>
           </div>
         </motion.div>
       </section>
 
       {/* Today's Schedule Summary */}
       {todaySchedule.length > 0 && (
-        <section className="premium-card p-8 rounded-[40px] bg-zinc-900/30 border border-white/5 space-y-6">
+        <section className="premium-card p-6 sm:p-8 rounded-xl bg-[color:var(--bg-card)] shadow-md space-y-4 sm:space-y-6">
           <div className="flex items-center justify-between">
-            <h2 className="text-xs font-bold uppercase tracking-[0.2em] text-zinc-500">Today's Schedule</h2>
+            <h2 className="text-[10px] sm:text-xs font-bold uppercase tracking-[0.2em] text-[color:var(--text-secondary)]">Today's Schedule</h2>
             <div className="flex items-center gap-2 text-emerald-500">
               <Clock size={14} />
-              <span className="text-[10px] font-bold uppercase tracking-widest">Upcoming</span>
+              <span className="text-[9px] sm:text-[10px] font-bold uppercase tracking-widest">Upcoming</span>
             </div>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3 sm:gap-4">
             {todaySchedule.map(habit => {
               const isDone = completions.some(c => c.habit_id === habit.habit_id && c.date === format(new Date(), 'yyyy-MM-dd'));
               return (
                 <div key={habit.habit_id} className={cn(
-                  "p-4 rounded-2xl border border-white/5 flex items-center justify-between",
-                  isDone ? "bg-emerald-500/5 opacity-50" : "bg-zinc-800/50"
+                  "p-3 sm:p-4 rounded-xl sm:rounded-2xl border border-zinc-200 dark:border-white/5 flex items-center justify-between transition-all",
+                  isDone ? "bg-emerald-500/5" : "bg-[color:var(--bg-card)] shadow-sm"
                 )}>
-                  <div className="flex items-center gap-3">
-                    <div className="text-emerald-500 font-bold text-xs">{habit.reminder_time}</div>
-                    <div className="font-bold text-sm truncate max-w-[120px]">{habit.habit_name}</div>
+                  <div className="flex items-center gap-2 sm:gap-3">
+                    <div className="text-emerald-500 font-bold text-[10px] sm:text-xs">{habit.reminder_time}</div>
+                    <div className="font-bold text-xs sm:text-sm truncate max-w-[100px] sm:max-w-[120px] text-[color:var(--text-primary)]">{habit.habit_name}</div>
                   </div>
                   {isDone && <Check size={14} className="text-emerald-500" />}
                 </div>
@@ -459,7 +462,7 @@ const Dashboard: React.FC<DashboardProps> = ({ habits, completions, profile, onI
         {/* Habit List */}
         <div className="lg:col-span-2 space-y-6">
           <div className="flex items-center justify-between px-2">
-            <h2 className="text-xs font-bold uppercase tracking-[0.2em] text-zinc-500">Active Habits</h2>
+            <h2 className="text-xs font-bold uppercase tracking-[0.2em] text-[color:var(--text-secondary)]">Active Habits</h2>
             <button 
               onClick={() => setIsAdding(true)}
               className="group flex items-center gap-2 text-sm font-bold text-white bg-emerald-500 hover:bg-emerald-600 px-5 py-2.5 rounded-2xl transition-all shadow-lg shadow-emerald-500/20"
@@ -469,7 +472,7 @@ const Dashboard: React.FC<DashboardProps> = ({ habits, completions, profile, onI
             </button>
           </div>
 
-          <div className="grid gap-4">
+          <div className="grid gap-3 sm:gap-4">
             <AnimatePresence mode="popLayout">
               {habits.map((habit) => {
                 const today = format(new Date(), 'yyyy-MM-dd');
@@ -483,18 +486,18 @@ const Dashboard: React.FC<DashboardProps> = ({ habits, completions, profile, onI
                     exit={{ opacity: 0, x: 20 }}
                     key={habit.habit_id}
                     className={cn(
-                      "premium-card p-6 rounded-[36px] flex items-center justify-between group transition-all duration-500 border border-white/5",
-                      isDoneToday ? "bg-emerald-500/5 border-emerald-500/20" : "bg-zinc-900/30"
+                      "premium-card p-4 sm:p-6 rounded-xl bg-[color:var(--bg-card)] shadow-md flex items-center justify-between group transition-all duration-500",
+                      isDoneToday ? "bg-emerald-500/5 border-emerald-500/20" : ""
                     )}
                   >
-                    <div className="flex items-center gap-5">
+                    <div className="flex items-center gap-3 sm:gap-5">
                       <button 
                         onClick={() => toggleCompletion(habit.habit_id)}
                         className={cn(
-                          "w-16 h-16 rounded-[24px] flex items-center justify-center transition-all duration-500 relative overflow-hidden",
+                          "w-12 h-12 sm:w-16 sm:h-16 rounded-[18px] sm:rounded-[24px] flex items-center justify-center transition-all duration-500 relative overflow-hidden flex-shrink-0",
                           isDoneToday 
                             ? "bg-emerald-500 text-white shadow-xl shadow-emerald-500/30" 
-                            : "bg-zinc-800 text-zinc-500 hover:bg-zinc-700 hover:scale-105"
+                            : "bg-zinc-200 dark:bg-zinc-800 text-zinc-400 dark:text-zinc-500 hover:bg-zinc-300 dark:hover:bg-zinc-700 hover:scale-105"
                         )}
                       >
                         <AnimatePresence mode="wait">
@@ -505,7 +508,8 @@ const Dashboard: React.FC<DashboardProps> = ({ habits, completions, profile, onI
                               animate={{ scale: 1, rotate: 0 }}
                               exit={{ scale: 0, rotate: 45 }}
                             >
-                              <Check size={32} />
+                              <Check size={24} className="sm:hidden" />
+                              <Check size={32} className="hidden sm:block" />
                             </motion.div>
                           ) : (
                             <motion.div
@@ -513,54 +517,54 @@ const Dashboard: React.FC<DashboardProps> = ({ habits, completions, profile, onI
                               initial={{ scale: 0 }}
                               animate={{ scale: 1 }}
                               exit={{ scale: 0 }}
-                              className="w-2 h-2 rounded-full bg-zinc-600"
+                              className="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-zinc-400 dark:bg-zinc-600"
                             />
                           )}
                         </AnimatePresence>
                       </button>
-                      <div>
-                        <h3 className={cn("font-bold text-xl tracking-tight transition-all font-display", isDoneToday && "text-zinc-500 line-through opacity-60")}>
+                      <div className="min-w-0">
+                        <h3 className={cn("font-semibold text-base sm:text-xl tracking-tight transition-all font-display truncate text-[color:var(--text-primary)]", isDoneToday && "text-[color:var(--text-secondary)] line-through")}>
                           {habit.habit_name}
                         </h3>
-                        <div className="flex items-center gap-3 mt-1">
-                          <span className="text-[10px] font-bold px-3 py-1 rounded-full bg-zinc-800 text-zinc-500 uppercase tracking-widest">
+                        <div className="flex flex-wrap items-center gap-2 sm:gap-3 mt-1">
+                          <span className="text-[8px] sm:text-[10px] font-bold px-2 sm:py-1 rounded-full bg-zinc-200 dark:bg-zinc-800 text-[color:var(--text-secondary)] uppercase tracking-widest">
                             {habit.category}
                           </span>
-                          <div className="flex items-center gap-1 text-[10px] font-bold text-orange-500">
-                            <Flame size={12} /> 
+                          <div className="flex items-center gap-1 text-[8px] sm:text-[10px] font-bold text-orange-500">
+                            <Flame size={10} className="sm:w-3 sm:h-3" /> 
                             <span>{habit.streak || 0} DAY STREAK</span>
                           </div>
                           {habit.reminder_enabled && habit.reminder_time && (
-                            <div className="flex items-center gap-1 text-[10px] font-bold text-emerald-500">
-                              <Bell size={12} />
+                            <div className="flex items-center gap-1 text-[8px] sm:text-[10px] font-bold text-emerald-500">
+                              <Bell size={10} className="sm:w-3 sm:h-3" />
                               <span>{habit.reminder_time}</span>
                             </div>
                           )}
                         </div>
                       </div>
                     </div>
-                    <div className="flex items-center gap-2">
+                    <div className="flex items-center gap-1 sm:gap-2">
                       {!isDoneToday && (
                         <button 
                           onClick={() => setActiveFocusHabit(habit)}
-                          className="p-3 text-emerald-500 hover:bg-emerald-500/10 rounded-2xl transition-all flex items-center gap-2"
+                          className="p-2 sm:p-3 text-emerald-500 hover:bg-emerald-500/10 rounded-xl sm:rounded-2xl transition-all flex items-center gap-2"
                           title="Start Focus Session"
                         >
-                          <Zap size={20} />
-                          <span className="text-[10px] font-bold uppercase tracking-widest hidden sm:inline">Focus</span>
+                          <Zap size={18} className="sm:w-5 sm:h-5" />
+                          <span className="text-[10px] font-bold uppercase tracking-widest hidden md:inline">Focus</span>
                         </button>
                       )}
                       <button 
                         onClick={() => setDeletingHabitId(habit.habit_id)}
-                        className="p-3 text-zinc-500 hover:bg-red-500/10 hover:text-red-500 rounded-2xl transition-all opacity-0 group-hover:opacity-100"
+                        className="p-2 sm:p-3 text-[color:var(--text-secondary)] hover:bg-red-500/10 hover:text-red-500 rounded-xl sm:rounded-2xl transition-all opacity-0 group-hover:opacity-100"
                       >
-                        <Trash2 size={20} />
+                        <Trash2 size={18} className="sm:w-5 sm:h-5" />
                       </button>
                       <button 
                         onClick={() => setSelectedHabitId(habit.habit_id)}
-                        className="p-3 text-zinc-500 hover:bg-zinc-800 rounded-2xl transition-all"
+                        className="p-2 sm:p-3 text-[color:var(--text-secondary)] hover:bg-zinc-200 dark:hover:bg-zinc-800 rounded-xl sm:rounded-2xl transition-all"
                       >
-                        <ChevronRight size={24} />
+                        <ChevronRight size={20} className="sm:w-6 sm:h-6" />
                       </button>
                     </div>
                   </motion.div>
@@ -574,13 +578,13 @@ const Dashboard: React.FC<DashboardProps> = ({ habits, completions, profile, onI
         </div>
 
         {/* Analytics Sidebar */}
-        <div className="space-y-8">
-          <section className="premium-card p-8 rounded-[40px] bg-zinc-900/50 border border-white/5 space-y-6">
+        <div className="space-y-6 sm:space-y-8">
+          <section className="premium-card p-6 sm:p-8 rounded-xl bg-[color:var(--bg-card)] shadow-md space-y-4 sm:space-y-6">
             <div className="flex items-center justify-between">
-              <h2 className="text-xs font-bold uppercase tracking-[0.2em] text-zinc-500">Weekly Activity</h2>
-              <span className="text-[10px] font-bold text-zinc-400 uppercase tracking-widest">Last 7 Days</span>
+              <h2 className="text-[10px] sm:text-xs font-bold uppercase tracking-[0.2em] text-[color:var(--text-secondary)]">Weekly Activity</h2>
+              <span className="text-[9px] sm:text-[10px] font-bold text-[color:var(--text-secondary)] uppercase tracking-widest">Last 7 Days</span>
             </div>
-            <div className="h-[240px] w-full">
+            <div className="h-[200px] sm:h-[240px] w-full">
               {completions.length > 0 ? (
                 <Bar data={getWeeklyData()} options={chartOptions} />
               ) : (
@@ -610,45 +614,46 @@ const Dashboard: React.FC<DashboardProps> = ({ habits, completions, profile, onI
               initial={{ opacity: 0, scale: 0.9, y: 20 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.9, y: 20 }}
-              className="relative w-full max-w-lg bg-zinc-900 rounded-[48px] p-10 shadow-2xl border border-white/10 max-h-[90vh] overflow-y-auto scrollbar-hide"
+              className="relative w-full max-w-lg bg-[color:var(--bg-card)] rounded-xl p-6 sm:p-10 shadow-md border border-zinc-200 dark:border-white/10 max-h-[90vh] overflow-y-auto scrollbar-hide"
             >
-              <div className="flex items-center justify-between mb-8">
-                <h2 className="text-3xl font-bold tracking-tight font-display">{editingHabit ? 'Edit Habit' : 'New Habit'}</h2>
+              <div className="flex items-center justify-between mb-6 sm:mb-8">
+                <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight font-display text-[color:var(--text-primary)]">{editingHabit ? 'Edit Habit' : 'New Habit'}</h2>
                 <button onClick={() => {
                   setIsAdding(false);
                   setEditingHabit(null);
                   setNewHabitName('');
-                }} className="p-3 hover:bg-zinc-800 rounded-2xl transition-all">
-                  <X size={28} />
+                }} className="p-2 sm:p-3 hover:bg-zinc-100 dark:hover:bg-zinc-800 rounded-xl sm:rounded-2xl transition-all text-[color:var(--text-secondary)]">
+                  <X size={24} className="sm:hidden" />
+                  <X size={28} className="hidden sm:block" />
                 </button>
               </div>
 
-              <form onSubmit={addHabit} className="space-y-8">
-                <div className="space-y-3">
-                  <label className="text-[10px] font-bold text-zinc-500 uppercase tracking-[0.2em] px-1">Habit Name</label>
+              <form onSubmit={addHabit} className="space-y-6 sm:space-y-8">
+                <div className="space-y-2 sm:space-y-3">
+                  <label className="text-[10px] font-bold text-[color:var(--text-secondary)] uppercase tracking-[0.2em] px-1">Habit Name</label>
                   <input 
                     autoFocus
                     type="text"
                     value={newHabitName}
                     onChange={e => setNewHabitName(e.target.value)}
                     placeholder="e.g. Morning Meditation"
-                    className="w-full bg-zinc-800/50 border-2 border-transparent focus:border-emerald-500/50 rounded-3xl px-6 py-5 focus:ring-0 transition-all font-medium text-lg"
+                    className="input-field px-5 sm:px-6 py-4 sm:py-5 text-base sm:text-lg bg-[color:var(--bg-primary)] text-[color:var(--text-primary)] border-zinc-200 dark:border-white/10"
                   />
                 </div>
 
-                <div className="space-y-3">
-                  <label className="text-[10px] font-bold text-zinc-500 uppercase tracking-[0.2em] px-1">Category</label>
-                  <div className="flex flex-wrap gap-3">
+                <div className="space-y-2 sm:space-y-3">
+                  <label className="text-[10px] font-bold text-[color:var(--text-secondary)] uppercase tracking-[0.2em] px-1">Category</label>
+                  <div className="flex flex-wrap gap-2 sm:gap-3">
                     {['Health', 'Mind', 'Work', 'Social', 'Finance'].map(cat => (
                       <button
                         key={cat}
                         type="button"
                         onClick={() => setNewHabitCategory(cat)}
                         className={cn(
-                          "px-6 py-3 rounded-2xl text-xs font-bold transition-all border-2",
+                          "px-4 sm:px-6 py-2 sm:py-3 rounded-xl sm:rounded-2xl text-[10px] sm:text-xs font-bold transition-all border-2",
                           newHabitCategory === cat 
                             ? "bg-emerald-500 text-white border-emerald-500 shadow-xl shadow-emerald-500/20" 
-                            : "bg-zinc-800 text-zinc-500 border-transparent hover:bg-zinc-700"
+                            : "bg-zinc-100 dark:bg-zinc-800 text-[color:var(--text-secondary)] border-transparent hover:bg-zinc-200 dark:hover:bg-zinc-700"
                         )}
                       >
                         {cat}
@@ -657,28 +662,28 @@ const Dashboard: React.FC<DashboardProps> = ({ habits, completions, profile, onI
                   </div>
                 </div>
 
-                <div className="space-y-6 pt-4 border-t border-white/5">
+                <div className="space-y-5 sm:space-y-6 pt-4 border-t border-zinc-100 dark:border-white/5">
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-3">
-                      <div className={cn("p-3 rounded-xl transition-all", reminderEnabled ? "bg-emerald-500/10 text-emerald-500" : "bg-zinc-800 text-zinc-500")}>
-                        <Bell size={20} />
+                      <div className={cn("p-2.5 sm:p-3 rounded-xl transition-all", reminderEnabled ? "bg-emerald-500/10 text-emerald-500" : "bg-zinc-100 dark:bg-zinc-800 text-[color:var(--text-secondary)]")}>
+                        <Bell size={18} className="sm:w-5 sm:h-5" />
                       </div>
                       <div>
-                        <p className="font-bold text-sm">Daily Reminders</p>
-                        <p className="text-[10px] text-zinc-500 font-bold uppercase tracking-widest">Get notified on your device</p>
+                        <p className="font-bold text-xs sm:text-sm text-[color:var(--text-primary)]">Daily Reminders</p>
+                        <p className="text-[8px] sm:text-[10px] text-[color:var(--text-secondary)] font-bold uppercase tracking-widest">Get notified on your device</p>
                       </div>
                     </div>
                     <button 
                       type="button"
                       onClick={() => setReminderEnabled(!reminderEnabled)}
                       className={cn(
-                        "w-12 h-6 rounded-full relative transition-all duration-300",
-                        reminderEnabled ? "bg-emerald-500" : "bg-zinc-700"
+                        "w-10 sm:w-12 h-5 sm:h-6 rounded-full relative transition-all duration-300",
+                        reminderEnabled ? "bg-emerald-500" : "bg-zinc-300 dark:bg-zinc-700"
                       )}
                     >
                       <div className={cn(
-                        "absolute top-1 w-4 h-4 bg-white rounded-full transition-all duration-300",
-                        reminderEnabled ? "left-7" : "left-1"
+                        "absolute top-0.5 sm:top-1 w-4 h-4 bg-white rounded-full transition-all duration-300 shadow-sm",
+                        reminderEnabled ? "left-5.5 sm:left-7" : "left-0.5 sm:left-1"
                       )} />
                     </button>
                   </div>
@@ -687,31 +692,31 @@ const Dashboard: React.FC<DashboardProps> = ({ habits, completions, profile, onI
                     <motion.div 
                       initial={{ opacity: 0, height: 0 }}
                       animate={{ opacity: 1, height: 'auto' }}
-                      className="space-y-6 overflow-hidden"
+                      className="space-y-5 sm:space-y-6 overflow-hidden"
                     >
-                      <div className="space-y-3">
-                        <label className="text-[10px] font-bold text-zinc-500 uppercase tracking-[0.2em] px-1">Reminder Time</label>
+                      <div className="space-y-2 sm:space-y-3">
+                        <label className="text-[10px] font-bold text-[color:var(--text-secondary)] uppercase tracking-[0.2em] px-1">Reminder Time</label>
                         <input 
                           type="time"
                           value={reminderTime}
                           onChange={e => setReminderTime(e.target.value)}
-                          className="w-full bg-zinc-800/50 border-2 border-transparent focus:border-emerald-500/50 rounded-3xl px-6 py-5 focus:ring-0 transition-all font-bold text-xl text-white"
+                          className="input-field px-5 sm:px-6 py-4 sm:py-5 font-bold text-lg sm:text-xl bg-[color:var(--bg-primary)] text-[color:var(--text-primary)] border-zinc-200 dark:border-white/10"
                         />
                       </div>
 
-                      <div className="space-y-3">
-                        <label className="text-[10px] font-bold text-zinc-500 uppercase tracking-[0.2em] px-1">Repeat Days</label>
-                        <div className="flex justify-between gap-2">
+                      <div className="space-y-2 sm:space-y-3">
+                        <label className="text-[10px] font-bold text-[color:var(--text-secondary)] uppercase tracking-[0.2em] px-1">Repeat Days</label>
+                        <div className="flex justify-between gap-1.5 sm:gap-2">
                           {['S', 'M', 'T', 'W', 'T', 'F', 'S'].map((day, idx) => (
                             <button
                               key={idx}
                               type="button"
                               onClick={() => toggleDay(idx)}
                               className={cn(
-                                "w-10 h-10 rounded-xl text-xs font-bold transition-all border-2",
+                                "w-8 h-8 sm:w-10 sm:h-10 rounded-lg sm:rounded-xl text-[10px] sm:text-xs font-bold transition-all border-2",
                                 reminderDays.includes(idx)
                                   ? "bg-emerald-500 text-white border-emerald-500"
-                                  : "bg-zinc-800 text-zinc-500 border-transparent"
+                                  : "bg-zinc-100 dark:bg-zinc-800 text-[color:var(--text-secondary)] border-transparent"
                               )}
                             >
                               {day}
@@ -725,7 +730,7 @@ const Dashboard: React.FC<DashboardProps> = ({ habits, completions, profile, onI
 
                 <button 
                   type="submit"
-                  className="w-full bg-emerald-500 text-white py-6 rounded-[32px] font-bold text-xl shadow-2xl shadow-emerald-500/30 hover:bg-emerald-600 transition-all active:scale-[0.98]"
+                  className="w-full btn-primary py-4 sm:py-6 rounded-2xl sm:rounded-[32px] text-lg sm:text-xl"
                 >
                   {editingHabit ? 'Save Changes' : 'Create Habit'}
                 </button>
@@ -781,14 +786,14 @@ const Dashboard: React.FC<DashboardProps> = ({ habits, completions, profile, onI
               initial={{ opacity: 0, scale: 0.9, y: 20 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.9, y: 20 }}
-              className="relative w-full max-w-sm bg-zinc-900 rounded-[40px] p-8 shadow-2xl border border-white/10 text-center space-y-6"
+              className="relative w-full max-w-sm bg-[color:var(--bg-card)] rounded-xl p-8 shadow-md border border-zinc-200 dark:border-white/10 text-center space-y-6"
             >
               <div className="w-16 h-16 bg-red-500/10 text-red-500 rounded-3xl flex items-center justify-center mx-auto">
                 <AlertCircle size={32} />
               </div>
               <div className="space-y-2">
-                <h2 className="text-2xl font-bold font-display">Delete Habit?</h2>
-                <p className="text-zinc-500 text-sm">This will permanently remove the habit and all its completion history. This action cannot be undone.</p>
+                <h2 className="text-2xl font-semibold font-display text-[color:var(--text-primary)]">Delete Habit?</h2>
+                <p className="text-[color:var(--text-secondary)] text-sm">This will permanently remove the habit and all its completion history. This action cannot be undone.</p>
               </div>
               <div className="flex flex-col gap-3">
                 <button 

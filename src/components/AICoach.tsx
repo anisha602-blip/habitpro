@@ -80,27 +80,27 @@ const AICoach: React.FC<AICoachProps> = ({ habits, completions }) => {
   }, [habits, completions]);
 
   return (
-    <div className="space-y-4">
-      <div className="flex items-center gap-2 mb-2">
-        <Sparkles className="text-emerald-500" size={20} />
-        <h3 className="text-lg font-bold font-display">AI Habit Coach</h3>
+    <div className="space-y-4 sm:space-y-6">
+      <div className="flex items-center gap-2 mb-2 px-2">
+        <Sparkles size={20} className="text-emerald-500 sm:w-6 sm:h-6" />
+        <h3 className="text-lg sm:text-xl font-bold font-display text-zinc-900 dark:text-white">AI Habit Coach</h3>
       </div>
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
         {suggestions.map((suggestion, index) => (
           <motion.div
             key={suggestion.id}
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: index * 0.1 }}
-            className="bg-zinc-900/50 backdrop-blur-xl border border-white/10 rounded-[32px] p-6 hover:bg-zinc-800/50 transition-all group"
+            className="bg-[color:var(--bg-card)] rounded-xl shadow-md p-5 sm:p-6 hover:scale-[1.02] transition-all group"
           >
             <div className="flex items-start gap-4">
-              <div className="p-3 bg-zinc-800 rounded-2xl group-hover:scale-110 transition-transform">
+              <div className="p-3 bg-zinc-100 dark:bg-zinc-800 rounded-xl sm:rounded-2xl group-hover:scale-110 transition-transform flex-shrink-0">
                 {suggestion.icon}
               </div>
               <div className="space-y-1">
-                <h4 className="font-bold text-sm">{suggestion.title}</h4>
-                <p className="text-xs text-zinc-400 leading-relaxed">
+                <h4 className="font-semibold text-sm sm:text-base text-[color:var(--text-primary)]">{suggestion.title}</h4>
+                <p className="text-sm text-[color:var(--text-secondary)] leading-relaxed">
                   {suggestion.message}
                 </p>
               </div>
