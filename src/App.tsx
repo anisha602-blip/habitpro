@@ -46,6 +46,7 @@ const App: React.FC = () => {
 
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, async (firebaseUser) => {
+      setLoading(true);
       try {
         setUser(firebaseUser);
         if (firebaseUser) {
@@ -77,7 +78,7 @@ const App: React.FC = () => {
   }, []);
 
   useEffect(() => {
-    if (!user) {
+    if (!user || !profile) {
       setHabits([]);
       return;
     }
@@ -88,10 +89,10 @@ const App: React.FC = () => {
       console.error("Habits snapshot error:", error);
     });
     return () => unsubscribe();
-  }, [user]);
+  }, [user, profile]);
 
   useEffect(() => {
-    if (!user) {
+    if (!user || !profile) {
       setCompletions([]);
       return;
     }
@@ -102,7 +103,7 @@ const App: React.FC = () => {
       console.error("Completions snapshot error:", error);
     });
     return () => unsubscribe();
-  }, [user]);
+  }, [user, profile]);
 
   const toggleTheme = () => {
     const newMode = !isDarkMode;
@@ -131,6 +132,21 @@ const App: React.FC = () => {
 
   if (!user) {
     return <Auth />;
+  }
+
+  if (!profile) {
+    return (
+      <div className="min-h-screen flex flex-col items-center justify-center bg-[color:var(--bg-primary)] text-[color:var(--text-primary)] transition-colors duration-500">
+        <div className="relative w-20 h-20 mb-8">
+          <div className="absolute inset-0 border-4 border-emerald-500/20 rounded-full"></div>
+          <div className="absolute inset-0 border-4 border-emerald-500 border-t-transparent rounded-full animate-spin"></div>
+          <div className="absolute inset-0 flex items-center justify-center text-emerald-500">
+            <Zap size={32} className="animate-pulse" />
+          </div>
+        </div>
+        <h2 className="text-xl font-bold font-display animate-pulse">Loading Profile...</h2>
+      </div>
+    );
   }
 
   return (
