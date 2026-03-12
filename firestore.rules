@@ -79,5 +79,12 @@ service cloud.firestore {
       allow update: if isDocOwner() && isValidCompletion(request.resource.data) && areImmutableFieldsUnchanged(['completion_id', 'habit_id', 'user_id', 'date']);
       allow delete: if isDocOwner();
     }
+
+    match /focus_sessions/{sessionId} {
+      allow read: if isAuthenticated() && (resource == null || resource.data.user_id == request.auth.uid);
+      allow create: if isNewDocOwner();
+      allow update: if isDocOwner();
+      allow delete: if isDocOwner();
+    }
   }
 }

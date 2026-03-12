@@ -6,7 +6,8 @@ import { UserProfile, Habit, Completion } from './types';
 import Auth from './components/Auth';
 import Dashboard from './components/Dashboard';
 import Profile from './components/Profile';
-import { LayoutGrid, User as UserIcon, Zap, LogOut, Moon, Sun } from 'lucide-react';
+import Schedule from './components/Schedule';
+import { LayoutGrid, User as UserIcon, Zap, LogOut, Moon, Sun, Clock } from 'lucide-react';
 import { cn } from './lib/utils';
 
 const App: React.FC = () => {
@@ -15,9 +16,15 @@ const App: React.FC = () => {
   const [habits, setHabits] = useState<Habit[]>([]);
   const [completions, setCompletions] = useState<Completion[]>([]);
   const [loading, setLoading] = useState(true);
-  const [activeTab, setActiveTab] = useState<'dashboard' | 'profile'>('dashboard');
+  const [activeTab, setActiveTab] = useState<'dashboard' | 'schedule' | 'profile'>('dashboard');
   const [isDarkMode, setIsDarkMode] = useState(true);
   const [deferredPrompt, setDeferredPrompt] = useState<any>(null);
+
+  useEffect(() => {
+    if ('Notification' in window && Notification.permission === 'default') {
+      Notification.requestPermission();
+    }
+  }, []);
 
   useEffect(() => {
     window.addEventListener('beforeinstallprompt', (e) => {
@@ -134,6 +141,7 @@ const App: React.FC = () => {
             canInstall={!!deferredPrompt}
           />
         )}
+        {activeTab === 'schedule' && <Schedule habits={habits} completions={completions} />}
         {activeTab === 'profile' && <Profile profile={profile!} habits={habits} completions={completions} />}
       </main>
 
@@ -144,6 +152,13 @@ const App: React.FC = () => {
         >
           <LayoutGrid size={26} />
           <span className="text-[9px] font-bold uppercase tracking-[0.2em]">Dashboard</span>
+        </button>
+        <button 
+          onClick={() => setActiveTab('schedule')}
+          className={cn("flex flex-col items-center gap-1.5 transition-all duration-300", activeTab === 'schedule' ? "text-emerald-500 scale-110" : "text-zinc-400 hover:text-zinc-600")}
+        >
+          <Clock size={26} />
+          <span className="text-[9px] font-bold uppercase tracking-[0.2em]">Schedule</span>
         </button>
         <button 
           onClick={() => setActiveTab('profile')}
